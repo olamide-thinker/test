@@ -1,0 +1,14 @@
+name: My First Automation
+# 1. When should this run?
+on: [push]
+
+# 2. What should it do?
+jobs:
+  say-hello:
+    runs-on: ubuntu-latest # The OS of the runner
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4 # This "borrows" a pre-made action to copy your code onto the runner
+
+      - name: Run a greeting
+        run: echo "Hello, Git Actions is working!"
